@@ -6,6 +6,8 @@ import userRoutes from "./routes/user.route.js";
 import labRoutes from "./routes/lab.route.js";
 import equipmentRoutes from "./routes/equipment.route.js";
 import categoryRoutes from "./routes/category.route.js";
+import availabilityRoutes from "./routes/availability.route.js";
+import loanRoutes from "./routes/loan.route.js";
 dotenv.config();
 
 const app: Application = express();
@@ -20,6 +22,9 @@ app.use("/api/users", userRoutes);
 app.use("/api/labs", labRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/equipment", equipmentRoutes);
+app.use("/api/availability", availabilityRoutes);
+app.use("/api/loans", loanRoutes);
+
 app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
   console.error(err.stack);
   res.status(500).json({ message: err.message || "Internal server error" });
