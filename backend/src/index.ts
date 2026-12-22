@@ -2,7 +2,8 @@ import express, { Application, Request, Response, NextFunction } from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import { testDbConnection } from "./config/db.js";
-
+import userRoutes from "./routes/user.route.js";
+import labRoutes from "./routes/lab.route.js";
 dotenv.config();
 
 const app: Application = express();
@@ -12,11 +13,9 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.get("/api/health", (_req: Request, res: Response) => {
-  res.status(200).json({ status: "ok", service: "campus-loan-backend" });
-});
-
 // Routes will be mounted here later
+app.use("/api/users", userRoutes);
+app.use("/api/labs", labRoutes);
 
 app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
   console.error(err.stack);
