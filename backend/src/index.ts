@@ -5,7 +5,7 @@ import { testDbConnection } from "./config/db.js";
 import userRoutes from "./routes/user.route.js";
 import labRoutes from "./routes/lab.route.js";
 import equipmentRoutes from "./routes/equipment.route.js";
-
+import categoryRoutes from "./routes/category.route.js";
 dotenv.config();
 
 const app: Application = express();
@@ -18,6 +18,7 @@ app.use(express.urlencoded({ extended: true }));
 // Routes will be mounted here later
 app.use("/api/users", userRoutes);
 app.use("/api/labs", labRoutes);
+app.use("/api/categories", categoryRoutes);
 app.use("/api/equipment", equipmentRoutes);
 app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
   console.error(err.stack);
