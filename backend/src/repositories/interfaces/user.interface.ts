@@ -8,9 +8,11 @@ export interface IUser {
   role: UserRole;
 }
 
+export type SafeUser = Omit<IUser, "password">;
+
 export interface IUserRepository {
-  findAll(): Promise<IUser[]>;
-  findById(id: number): Promise<IUser | null>;
+  findAll(): Promise<SafeUser[]>;
+  findById(id: number): Promise<SafeUser | null>;
   findByEmail(email: string): Promise<IUser | null>;
   create(data: Omit<IUser, "id">): Promise<number>;
   update(id: number, data: Partial<Omit<IUser, "id">>): Promise<boolean>;
